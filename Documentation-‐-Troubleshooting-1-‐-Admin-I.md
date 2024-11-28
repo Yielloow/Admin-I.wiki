@@ -62,23 +62,31 @@ On voit désormais que répond correctement
 # Situation 3
 ### Identification du problème
 
-Expliquez, du point de vue de l'utilisateur, ce qui ne marche pas dans l'infrastructure.  Utilisez pour cela les outils utilisateurs (ping, links, mutt, ...) et montrez les outputs obtenus.  
+Du point de vue de l'utilisateur il ne peux pas joindre la zone local de l'entreprise, soit woodytoys.lab, j'ai encore utiliser les 4 commandes et j'ai réaliser que dig -x et ping www.wooytoys.lab n'était pas fonctionnel
 
 ### Collecte des symptômes
 
-Nommez-le
-Indiquez sur quelle machine (ou lien) vous l'utilisez, et avec quels paramètres 
-Donnez un screenshot de l'output obtenu 
-Indiquez ce que vous déduisez de cet output
+J'utilise le client direction il ne peux pas joindre woodytoys.lab, ni faire une requête dns inverse, ce qui est symptomatique d'un SOA non joignable ou que le reverse et le SOA est mal configuré
 
-Liste des outils : Wireshark, ping, traceroute, ip a, dig/nslookup, netstat, affichage de fichiers systèmes, affichage de logs, nmap, ...
+![Capture d’écran 2024-11-28 183352](https://github.com/user-attachments/assets/0b676111-186d-4941-a5d0-2bbb08e636f1)
+
+dig -x 192.168.0.3 n'est pas visible mais il ne retrouve pas le SOA en 192.168.0.3
+
+Liste des outils : ping, ip a, dig
 
 ### Description du problème 
 
-Où se trouve l'erreur?   
-Quel est le lien entre les symptômes et cette erreur? 
+Le problème est que le SOA n'est pas joignable, le problème est donc entre le resolver et le SOA ou alors le SOA est mal configuré dans ses zones.
+Dans ce cas ci le resolver n'avait pas ses zones et donc ne joignait pas le SOA
+
+![Capture d’écran 2024-11-28 183920](https://github.com/user-attachments/assets/050ef045-9ffb-451d-b644-8f64a9f2135b)
+
+le resolver ne possédait pas ce qui est surligné en bleu
 
 ### Proposition de solution 
 
-Que faire pour régler le problème? 
-Comment valider que le problème est effectivement résolu? Donnez les commandes à utiliser et prouver que le bug est résolu en montrant l'output obtenu. 
+Pour résoudre ce problème il suffit simplement de configurer les zones, la zones woodytoys.lab et le reverse (screenshot au dessus)
+Une fois les zones configurées voici ce qu'on obtient
+
+![Capture d’écran 2024-11-28 183824](https://github.com/user-attachments/assets/6a5571e2-1a63-4845-9090-dd84a25535f5)
+
